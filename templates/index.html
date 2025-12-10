@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>映画レコメンデーションシステム</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 映画レコメンデーションシステム</h1>
+            <p>好きな映画を選択して、あなたにピッタリの映画を見つけよう！</p>
+        </header>
+
+        <main id="mainContent">
+            <!-- 選択画面 -->
+            <section id="selectionSection">
+    <h2>お好きな映画を3つ選択してください</h2>
+    <p class="instruction">
+        ※ 映画を選択すると、あなた好みのレコメンドを表示します<br>
+        ※ 選択しない場合は、総合ランキング（評価値が高い映画）を表示します
+    </p>
+                
+                <div id="movieSelectors">
+                    <div class="movie-selector">
+                        <label>1つ目の映画:</label>
+                        <select id="movie1" class="movie-dropdown">
+                            <option value="">-- 選択してください --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="movie-selector">
+                        <label>2つ目の映画:</label>
+                        <select id="movie2" class="movie-dropdown">
+                            <option value="">-- 選択してください --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="movie-selector">
+                        <label>3つ目の映画:</label>
+                        <select id="movie3" class="movie-dropdown">
+                            <option value="">-- 選択してください --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="recommendBtn" class="btn-primary">オススメ映画を表示</button>
+            </section>
+
+            <!-- 結果画面 -->
+            <section id="resultSection" style="display: none;">
+                <h2>🌟 オススメ映画トップ5</h2>
+                <p id="resultMessage" class="message"></p>
+                
+                <div id="recommendationList" class="recommendation-list">
+                    <!-- JavaScriptで動的に生成 -->
+                </div>
+
+                <button id="backBtn" class="btn-secondary">戻る</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>AI開発応用 2025 - 課題3: レコメンデーションアルゴリズム</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
